@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="aqua">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>GameLog 2K</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+  <header class="titlebar">
+    <img src="assets/icon.png" alt="">
+    <span class="tb-title">GameLog 2K — Minha Coleção de Jogos</span>
+    <div class="tb-controls">
+      <button class="tb-btn" id="btn-min" title="Minimizar">&#x2013;</button>
+      <button class="tb-btn" id="btn-max" title="Maximizar">&#x25A1;</button>
+      <button class="tb-btn close" id="btn-close" title="Fechar">&#x2715;</button>
+    </div>
+  </header>
+
+  <section class="masthead">
+    <div class="brand">
+      <div class="logo">GameLog<span class="k">2K</span></div>
+      <div class="tagline">~*~ sua coleção de jogos · edição milênio ~*~</div>
+    </div>
+    <div class="counters">
+      <div class="counter"><span class="lcd" id="lcd-total" data-ghost="8888">0000</span><label>Total</label></div>
+      <div class="counter c-play"><span class="lcd" id="lcd-playing" data-ghost="8888">0000</span><label>Jogando</label></div>
+      <div class="counter c-done"><span class="lcd" id="lcd-finished" data-ghost="8888">0000</span><label>Zerados</label></div>
+      <div class="counter c-hours"><span class="lcd" id="lcd-hours" data-ghost="88888">00000</span><label>Horas</label></div>
+    </div>
+    <div class="skins">
+      <span class="skins-label">skin</span>
+      <button class="skin skin-aqua" data-skin="aqua" title="Aqua"></button>
+      <button class="skin skin-bubblegum" data-skin="bubblegum" title="Bubblegum"></button>
+      <button class="skin skin-cyber" data-skin="cyber" title="Cyber"></button>
+    </div>
+  </section>
+
+  <section class="ribbon panel">
+    <button class="gel" id="btn-new" title="Novo jogo (Ctrl+N)"><b>&#x271A;</b> Novo jogo</button>
+    <button class="gel silver" id="btn-del" title="Excluir jogo selecionado (Ctrl+Del)">&#x2716; Excluir</button>
+    <button class="gel silver" id="btn-undo" title="Desfazer (Ctrl+Z)">&#x21B6; Desfazer</button>
+    <span class="sep"></span>
+    <label class="search">
+      <span class="search-ico">&#x2315;</span>
+      <input id="search" type="search" placeholder="Buscar jogo, plataforma, gênero…" spellcheck="false" autocomplete="off">
+    </label>
+    <span class="grow"></span>
+    <button class="gel silver" id="btn-csv" title="Exportar para Excel / Planilhas (.csv)">&#x25A6; Exportar planilha</button>
+    <button class="gel silver" id="btn-backup" title="Salvar uma cópia de segurança (.json)">&#x2B07; Backup</button>
+    <button class="gel silver" id="btn-import" title="Importar backup (.json)">&#x2B06; Importar</button>
+    <span class="sep"></span>
+    <button class="toggle" id="tg-sound" title="Sons">&#x266B;</button>
+    <button class="toggle" id="tg-sparkles" title="Brilhinhos no cursor">&#x2726;</button>
+    <button class="toggle" id="btn-about" title="Sobre e atalhos">?</button>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <section class="sheet">
+    <div class="fx">
+      <div class="fx-ref" id="fx-ref">—</div>
+      <div class="fx-label">fx</div>
+      <div class="fx-val" id="fx-val"></div>
+    </div>
+    <div class="grid-scroll" id="grid-scroll">
+      <table class="grid" id="grid">
+        <colgroup id="colgroup"></colgroup>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty-msg" id="empty" hidden>
+        <div class="empty-title">&#x2727; Nenhum jogo por aqui &#x2727;</div>
+        <div>Clique em <b>&#x271A; Novo jogo</b> ou dê duplo clique numa linha vazia<span class="blink">_</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="statusbar">
+    <span class="sb-cell" id="sb-count"></span>
+    <div class="sb-cell marquee"><span>&#x2726; Bem-vindo ao GameLog 2K &#x2726; Duplo clique numa célula para editar &#x2726; Ctrl+N = novo jogo &#x2726; Ctrl+Z = desfazer &#x2726; Teclas 1–5 dão nota rapidinho &#x2726; Seus dados ficam só no seu PC — 100% offline &#x2726; Melhor visualizado em 1024×768 &#x2726; Não esqueça de fazer backup! &#x2726;</span></div>
+    <span class="sb-cell" id="sb-save">&#x2714; Pronto</span>
+    <span class="sb-cell sb-offline">&#x25CF; OFFLINE</span>
+  </footer>
+</div>
+
+<div id="sparks"></div>
+<div class="toast" id="toast"></div>
+<datalist id="dl-platforms"></datalist>
+<datalist id="dl-genres"></datalist>
+
+<script src="app.js"></script>
+</body>
+</html>
