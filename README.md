@@ -1,6 +1,6 @@
 # ✦ GameLog 2K ✦
 
-Planilha desktop para organizar os jogos que você está jogando e os que já zerou, com visual anos 2000 / Y2K.
+Planilha desktop para organizar os jogos que você está jogando e os que já zerou.
 Roda **100% offline**: o app bloqueia qualquer acesso à internet e os dados ficam só no seu PC.
 
 ## Instalar
